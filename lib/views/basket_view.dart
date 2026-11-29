@@ -67,6 +67,27 @@ class _BasketViewState extends State<BasketView> {
         style: cinemaHeaderStyle,
       ),
     );
+    if (items.isNotEmpty) {
+      rows.add(const SizedBox(height: 20));
+
+      rows.add(
+        ElevatedButton(
+          onPressed: () {
+            setState(() {
+              basket.clear();
+            });
+          },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: cinemaBrand,
+            foregroundColor: cinemaFontWhite,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.zero,
+            ),
+          ),
+          child: const Text('Checkout'),
+        ),
+      );
+    }
 
     return Scaffold(
       appBar: AppBar(
