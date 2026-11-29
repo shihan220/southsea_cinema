@@ -5,8 +5,12 @@ import 'package:southsea_cinema/widgets/movie_card.dart';
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/views/movie_listing.dart';
 import 'package:southsea_cinema/repositories/movie_repository.dart';
+import 'package:southsea_cinema/repositories/basket_repository.dart';
 
 void main() {
+  setUp(() {
+    BasketRepository.instance.clear();
+  });
   testWidgets('Basic app loading test', (WidgetTester tester) async {
     await tester.pumpWidget(const SouthseaCinemaApp());
     expect(find.text(appTitle), findsOneWidget);
@@ -33,6 +37,14 @@ void main() {
     await tester.ensureVisible(find.text('ADD TO ORDER'));
     await tester.tap(find.text('ADD TO ORDER'));
     await tester.pumpAndSettle();
+    final basket = BasketRepository.instance;
+    final items = basket.getItems();
+
+    expect(items.length, 1);
+    expect(items[0].movie.id, 'amazing-spider-man');
+    expect(items[0].quantity, 2);
+    expect(basket.getTotalItems(), 2);
+    expect(basket.getTotal(), 15.0);
 
     expect(
       find.text(
