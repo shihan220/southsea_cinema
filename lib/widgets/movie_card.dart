@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/constants.dart';
+import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class MovieCard extends StatelessWidget {
   final Movie movie;
@@ -36,7 +37,8 @@ class MovieCard extends StatelessWidget {
             const SizedBox(height: 8),
             Text('Screening: ${movie.screeningTime}'),
             const SizedBox(height: 16),
-            ElevatedButton(
+            PrimaryButton(
+              label: 'BOOK TICKETS',
               onPressed: () {
                 Navigator.pushNamed(
                   context,
@@ -44,14 +46,6 @@ class MovieCard extends StatelessWidget {
                   arguments: movie,
                 );
               },
-              style: ElevatedButton.styleFrom(
-                backgroundColor: cinemaBrand,
-                foregroundColor: cinemaFontWhite,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.zero,
-                ),
-              ),
-              child: const Text('BOOK TICKETS'),
             ),
           ],
         ),

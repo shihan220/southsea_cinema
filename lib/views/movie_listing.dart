@@ -4,6 +4,7 @@ import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/models/movie.dart';
 import 'package:southsea_cinema/models/basket_item.dart';
 import 'package:southsea_cinema/repositories/basket_repository.dart';
+import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class MovieListing extends StatefulWidget {
   final Movie movie;
@@ -53,6 +54,11 @@ class _MovieListingState extends State<MovieListing> {
 
   @override
   Widget build(BuildContext context) {
+    VoidCallback? orderAction = _addToOrder;
+
+    if (_quantity == 0) {
+      orderAction = null;
+    }
     return Scaffold(
       appBar: AppBar(
         leading: IconButton(
@@ -161,22 +167,9 @@ class _MovieListingState extends State<MovieListing> {
                           Text('Adult (${widget.movie.formattedPrice})'),
                         ]),
                     const SizedBox(height: 48),
-                    ElevatedButton(
-                      onPressed: _quantity == 0 ? null : _addToOrder,
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: cinemaBrand,
-                        foregroundColor: cinemaFontWhite,
-                        disabledBackgroundColor: cinemaSurface,
-                        disabledForegroundColor: cinemaFontMuted,
-                        shape: const RoundedRectangleBorder(
-                          borderRadius: BorderRadius.zero,
-                        ),
-                        elevation: 0,
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 24, vertical: 12),
-                        textStyle: TextStyle(fontSize: fontSize),
-                      ),
-                      child: const Text('ADD TO ORDER'),
+                    PrimaryButton(
+                      label: 'ADD TO ORDER',
+                      onPressed: orderAction,
                     ),
                     if (_feedback != null) ...[
                       const SizedBox(height: 20),

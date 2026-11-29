@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/repositories/basket_repository.dart';
+import 'package:southsea_cinema/widgets/nav_drawer.dart';
+import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class BasketView extends StatefulWidget {
   const BasketView({super.key});
@@ -24,6 +25,7 @@ class _BasketViewState extends State<BasketView> {
       rows.add(const Text('Your basket is empty.'));
       rows.add(const SizedBox(height: 20));
     }
+
     for (int index = 0; index < items.length; index++) {
       final item = items[index];
 
@@ -41,20 +43,13 @@ class _BasketViewState extends State<BasketView> {
       );
 
       rows.add(
-        ElevatedButton(
+        PrimaryButton(
+          label: 'Remove',
           onPressed: () {
             setState(() {
               basket.removeItem(index);
             });
           },
-          style: ElevatedButton.styleFrom(
-            backgroundColor: cinemaBrand,
-            foregroundColor: cinemaFontWhite,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.zero,
-            ),
-          ),
-          child: const Text('Remove'),
         ),
       );
 
@@ -67,24 +62,18 @@ class _BasketViewState extends State<BasketView> {
         style: cinemaHeaderStyle,
       ),
     );
+
     if (items.isNotEmpty) {
       rows.add(const SizedBox(height: 20));
 
       rows.add(
-        ElevatedButton(
+        PrimaryButton(
+          label: 'Checkout',
           onPressed: () {
             setState(() {
               basket.clear();
             });
           },
-          style: ElevatedButton.styleFrom(
-            backgroundColor: cinemaBrand,
-            foregroundColor: cinemaFontWhite,
-            shape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.zero,
-            ),
-          ),
-          child: const Text('Checkout'),
         ),
       );
     }
