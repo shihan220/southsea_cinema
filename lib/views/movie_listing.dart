@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:southsea_cinema/constants.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
 import 'package:southsea_cinema/models/movie.dart';
+import 'package:southsea_cinema/models/basket_item.dart';
+import 'package:southsea_cinema/repositories/basket_repository.dart';
 
 class MovieListing extends StatefulWidget {
   final Movie movie;
@@ -17,11 +19,34 @@ class _MovieListingState extends State<MovieListing> {
   String? _feedback;
 
   void _addToOrder() {
-    if (_quantity < 1 || _quantity > _maxTickets) return;
+    if (_quantity < 1) {
+      return;
+    }
+
+    if (_quantity > _maxTickets) {
+      return;
+    }
+
+    final item = BasketItem(
+      movie: widget.movie,
+      quantity: _quantity,
+    );
+
+    BasketRepository.instance.addItem(item);
+
+    String ticketWord = 'tickets';
+
+    if (_quantity == 1) {
+      ticketWord = 'ticket';
+    }
+
+    String price = item.lineTotal.toStringAsFixed(2);
+
+    String message = 'Added $_quantity Adult $ticketWord '
+        'for ${widget.movie.title}. Total: £$price';
+
     setState(() {
-      final total = _quantity * widget.movie.ticketPrice;
-      _feedback = 'Added $_quantity Adult ticket${_quantity == 1 ? '' : 's'} '
-          'for ${widget.movie.title}. Total: £${total.toStringAsFixed(2)}';
+      _feedback = message;
       _quantity = 0;
     });
   }
