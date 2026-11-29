@@ -24,8 +24,9 @@ class _BasketViewState extends State<BasketView> {
       rows.add(const Text('Your basket is empty.'));
       rows.add(const SizedBox(height: 20));
     }
+    for (int index = 0; index < items.length; index++) {
+      final item = items[index];
 
-    for (final item in items) {
       rows.add(
         Text(
           item.movie.title,
@@ -37,6 +38,24 @@ class _BasketViewState extends State<BasketView> {
 
       rows.add(
         Text('Cost: £${item.lineTotal.toStringAsFixed(2)}'),
+      );
+
+      rows.add(
+        ElevatedButton(
+          onPressed: () {
+            setState(() {
+              basket.removeItem(index);
+            });
+          },
+          style: ElevatedButton.styleFrom(
+            backgroundColor: cinemaBrand,
+            foregroundColor: cinemaFontWhite,
+            shape: const RoundedRectangleBorder(
+              borderRadius: BorderRadius.zero,
+            ),
+          ),
+          child: const Text('Remove'),
+        ),
       );
 
       rows.add(const SizedBox(height: 20));
