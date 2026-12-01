@@ -24,6 +24,7 @@ class SouthseaCinemaApp extends StatelessWidget {
           seedColor: cinemaBrand,
           primary: cinemaBrand,
           surface: cinemaSurface,
+          brightness: Brightness.dark,
         ),
         appBarTheme: const AppBarTheme(
           backgroundColor: cinemaSurface,
