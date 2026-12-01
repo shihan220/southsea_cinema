@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:southsea_cinema/models/user_settings.dart';
 import 'package:southsea_cinema/widgets/nav_drawer.dart';
+import 'package:southsea_cinema/widgets/primary_button.dart';
 
 class SettingsView extends StatefulWidget {
   const SettingsView({super.key});
@@ -14,6 +16,22 @@ class _SettingsViewState extends State<SettingsView> {
   final _nameController = TextEditingController();
   final _addressController = TextEditingController();
   final _emailController = TextEditingController();
+
+  final _settings = UserSettings();
+
+  bool _receiveNewsletter = false;
+  String _message = '';
+
+  void _saveSettings() {
+    setState(() {
+      _settings.name = _nameController.text.trim();
+      _settings.address = _addressController.text.trim();
+      _settings.email = _emailController.text.trim();
+      _settings.receiveNewsletter = _receiveNewsletter;
+
+      _message = 'Settings saved for ${_settings.name}';
+    });
+  }
 
   @override
   void dispose() {
@@ -58,6 +76,23 @@ class _SettingsViewState extends State<SettingsView> {
               border: OutlineInputBorder(),
             ),
           ),
+          const SizedBox(height: 20),
+          SwitchListTile(
+            title: const Text('Receive newsletter and offers'),
+            value: _receiveNewsletter,
+            onChanged: (bool value) {
+              setState(() {
+                _receiveNewsletter = value;
+              });
+            },
+          ),
+          const SizedBox(height: 20),
+          PrimaryButton(
+            label: 'Save Settings',
+            onPressed: _saveSettings,
+          ),
+          const SizedBox(height: 20),
+          Text(_message),
         ],
       ),
     );
