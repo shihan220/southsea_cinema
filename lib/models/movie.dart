@@ -5,6 +5,7 @@ class Movie {
   final String ageRating;
   final String runtime;
   final String screeningTime;
+  final String venue;
   final double ticketPrice;
   final String imagePath;
 
@@ -15,6 +16,7 @@ class Movie {
     required this.ageRating,
     required this.runtime,
     required this.screeningTime,
+    this.venue = 'Southsea Cinema Room',
     required this.ticketPrice,
     required this.imagePath,
   });

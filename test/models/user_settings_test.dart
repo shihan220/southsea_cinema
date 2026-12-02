@@ -8,6 +8,7 @@ void main() {
     expect(settings.name, isEmpty);
     expect(settings.address, isEmpty);
     expect(settings.email, isEmpty);
+    expect(settings.patronNumber, isEmpty);
     expect(settings.receiveNewsletter, isFalse);
   });
 
@@ -16,12 +17,14 @@ void main() {
       name: 'Alex Smith',
       address: '10 Elm Road, Portsmouth',
       email: 'alex@example.com',
+      patronNumber: '001234',
       receiveNewsletter: true,
     );
 
     expect(settings.name, 'Alex Smith');
     expect(settings.address, '10 Elm Road, Portsmouth');
     expect(settings.email, 'alex@example.com');
+    expect(settings.patronNumber, '001234');
     expect(settings.receiveNewsletter, isTrue);
   });
 }

@@ -5,6 +5,8 @@ class BasketRepository {
 
   static final instance = BasketRepository._internal();
 
+  static const double serviceCharge = 4.00;
+
   final List<BasketItem> _items = [];
 
   List<BasketItem> getItems() => List<BasketItem>.unmodifiable(_items);
@@ -18,6 +20,14 @@ class BasketRepository {
   }
 
   void removeItem(int index) => _items.removeAt(index);
+
+  void updateQuantity(int index, int quantity) {
+    if (quantity <= 0) {
+      throw ArgumentError('Choose at least one ticket.');
+    }
+
+    _items[index] = BasketItem(movie: _items[index].movie, quantity: quantity);
+  }
 
   void clear() => _items.clear();
 
@@ -40,4 +50,8 @@ class BasketRepository {
 
     return total;
   }
+
+  double getServiceCharge() => _items.isEmpty ? 0.0 : serviceCharge;
+
+  double getTotalDue() => getTotal() + getServiceCharge();
 }

@@ -80,4 +80,33 @@ void main() {
 
     expect(basket.getItems(), isEmpty);
   });
+
+  test('Charges once per order and waives the charge for an empty basket', () {
+    expect(basket.getServiceCharge(), 0.0);
+    expect(basket.getTotalDue(), 0.0);
+
+    basket.addItem(BasketItem(movie: filmA, quantity: 2));
+    basket.addItem(BasketItem(movie: filmB, quantity: 1));
+    expect(basket.getServiceCharge(), 4.0);
+    expect(basket.getTotalDue(), 29.0);
+
+    basket.updateQuantity(0, 3);
+    expect(basket.getTotalItems(), 4);
+    expect(basket.getTotalDue(), 36.5);
+
+    basket.removeItem(0);
+    expect(basket.getTotalDue(), 14.0);
+    basket.removeItem(0);
+    expect(basket.getServiceCharge(), 0.0);
+    expect(basket.getTotalDue(), 0.0);
+  });
+
+  test('Rejects invalid quantity updates without changing the order', () {
+    basket.addItem(BasketItem(movie: filmA, quantity: 2));
+    for (final quantity in [0, -1]) {
+      expect(() => basket.updateQuantity(0, quantity), throwsArgumentError);
+    }
+    expect(basket.getItems().single.quantity, 2);
+    expect(basket.getTotalDue(), 19.0);
+  });
 }

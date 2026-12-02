@@ -125,7 +125,7 @@ class _MovieListingState extends State<MovieListing> {
                         ],
                       ),
                     SizedBox(height: desktop ? 62 : 36),
-                    const Text('Southsea Cinema Room'),
+                    Text(widget.movie.venue),
                     const SizedBox(height: 32),
                     Text(widget.movie.screeningTime),
                     SizedBox(height: desktop ? 76 : 44),
