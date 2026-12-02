@@ -30,18 +30,26 @@ class _BasketViewState extends State<BasketView> {
 
   void _removeItem(int index) {
     setState(() {
+      // Remove the basket item first.
       _basket.removeItem(index);
-      // Keep other quantity edits attached to the same basket entries.
-      final remaining = <int, int>{};
+
+      // Create a new quantity map after removing the item.
+      final updatedQuantities = <int, int>{};
+
       for (final entry in _pendingQuantities.entries) {
-        if (entry.key != index) {
-          remaining[entry.key > index ? entry.key - 1 : entry.key] =
-              entry.value;
+        if (entry.key < index) {
+          // This item is before the removed item, so its index stays the same.
+          updatedQuantities[entry.key] = entry.value;
+        } else if (entry.key > index) {
+          // This item is after the removed item, so its index moves back by 1.
+          updatedQuantities[entry.key - 1] = entry.value;
         }
       }
+
       _pendingQuantities
         ..clear()
-        ..addAll(remaining);
+        ..addAll(updatedQuantities);
+
       _message = null;
     });
   }
