@@ -15,10 +15,9 @@ void main() {
       expect(movies[1].id, 'venom-the-last-dance');
       expect(movies[1].title, 'Venom: The Last Dance');
     });
-    test('getMovies returns our two films', () {
+    test('getMovies returns our two films', () async {
       final repository = MovieRepository();
-
-      final movies = repository.getMovies();
+      final movies = await repository.getMovies();
 
       expect(movies.length, 2);
       expect(movies[0].id, 'amazing-spider-man');
@@ -26,21 +25,21 @@ void main() {
       expect(movies[1].id, 'venom-the-last-dance');
       expect(movies[1].title, 'Venom: The Last Dance');
     });
-    test('getMovieById finds an existing movie', () {
-      final repository = MovieRepository();
 
-      final movie = repository.getMovieById('amazing-spider-man');
+    test('getMovieById finds an existing movie', () async {
+      final repository = MovieRepository();
+      final movie = await repository.getMovieById('amazing-spider-man');
 
       expect(movie, isNotNull);
       expect(movie?.id, 'amazing-spider-man');
       expect(movie?.title, 'The Amazing Spider-Man');
     });
-    test('getMovieById returns null for a missing ID', () {
-      final repository = MovieRepository();
 
-      final movie = repository.getMovieById('missing-movie');
+    test('getMovieById returns null for a missing ID', () async {
+      final repository = MovieRepository();
+      final movie = await repository.getMovieById('missing-movie');
 
       expect(movie, isNull);
-    });
-  });
-}
+    }); // closes the last test
+  }); // closes the group
+} // closes main

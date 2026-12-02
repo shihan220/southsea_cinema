@@ -67,7 +67,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final movies = MovieRepository().getMovies();
+    final movies = await MovieRepository().getMovies();
 
     await tester.pumpWidget(
       MaterialApp(
