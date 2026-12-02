@@ -51,6 +51,25 @@ void main() {
       expect(movie.imagePath, 'assets/images/test_movie.jpg');
     });
 
+    test('fromJson accepts a whole-number price', () {
+      final json = {
+        'id': 'test-movie',
+        'title': 'Test Movie',
+        'synopsis': 'A short description.',
+        'ageRating': '12A',
+        'runtime': '120 minutes',
+        'screeningTime': 'Friday, 19:00',
+        'venue': 'Screen 2',
+        'ticketPrice': 8,
+        'imagePath': 'assets/images/test_movie.jpg',
+      };
+
+      final movie = Movie.fromJson(json);
+
+      expect(movie.ticketPrice, 8.0);
+      expect(movie.ticketPrice, isA<double>());
+    });
+
     test('formattedPrice shows two decimal places for whole pounds', () {
       final movie = Movie(
         id: 'whole-pound-movie',
