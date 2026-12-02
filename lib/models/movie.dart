@@ -34,6 +34,19 @@ class Movie {
       imagePath: json['imagePath'],
     );
   }
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'title': title,
+      'synopsis': synopsis,
+      'ageRating': ageRating,
+      'runtime': runtime,
+      'screeningTime': screeningTime,
+      'venue': venue,
+      'ticketPrice': ticketPrice,
+      'imagePath': imagePath,
+    };
+  }
 
   String get formattedPrice {
     return '£${ticketPrice.toStringAsFixed(2)}';
