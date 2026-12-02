@@ -3,6 +3,31 @@ import 'package:southsea_cinema/models/movie.dart';
 
 void main() {
   group('Movie model', () {
+    test('fromJson reads every movie field', () {
+      final json = {
+        'id': 'test-movie',
+        'title': 'Test Movie',
+        'synopsis': 'A short description.',
+        'ageRating': '12A',
+        'runtime': '120 minutes',
+        'screeningTime': 'Friday, 19:00',
+        'venue': 'Screen 2',
+        'ticketPrice': 7.50,
+        'imagePath': 'assets/images/test_movie.jpg',
+      };
+      final movie = Movie.fromJson(json);
+
+      expect(movie.id, 'test-movie');
+      expect(movie.title, 'Test Movie');
+      expect(movie.synopsis, 'A short description.');
+      expect(movie.ageRating, '12A');
+      expect(movie.runtime, '120 minutes');
+      expect(movie.screeningTime, 'Friday, 19:00');
+      expect(movie.venue, 'Screen 2');
+      expect(movie.ticketPrice, 7.50);
+      expect(movie.imagePath, 'assets/images/test_movie.jpg');
+    });
+
     test('constructor stores movie details', () {
       final movie = Movie(
         id: 'test-movie',
@@ -21,9 +46,11 @@ void main() {
       expect(movie.ageRating, '12A');
       expect(movie.runtime, '120 minutes');
       expect(movie.screeningTime, 'Friday, 19:00');
+      expect(movie.venue, 'Southsea Cinema Room');
       expect(movie.ticketPrice, 7.50);
       expect(movie.imagePath, 'assets/images/test_movie.jpg');
     });
+
     test('formattedPrice shows two decimal places for whole pounds', () {
       final movie = Movie(
         id: 'whole-pound-movie',
