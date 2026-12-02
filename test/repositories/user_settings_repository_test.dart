@@ -11,7 +11,6 @@ void main() {
 
   test('loadSettings returns defaults when nothing is saved', () async {
     final repository = UserSettingsRepository();
-
     final settings = await repository.loadSettings();
 
     expect(settings.name, isEmpty);
@@ -19,5 +18,25 @@ void main() {
     expect(settings.email, isEmpty);
     expect(settings.patronNumber, isEmpty);
     expect(settings.receiveNewsletter, isFalse);
+  });
+
+  test('loadSettings reads saved customer details', () async {
+    SharedPreferencesAsyncPlatform.instance =
+        InMemorySharedPreferencesAsync.withData({
+      'customer_name': 'Alex Smith',
+      'customer_address': '10 Elm Road, Portsmouth',
+      'customer_email': 'alex@example.com',
+      'customer_patron_number': '001234',
+      'customer_receive_newsletter': true,
+    });
+
+    final repository = UserSettingsRepository();
+    final settings = await repository.loadSettings();
+
+    expect(settings.name, 'Alex Smith');
+    expect(settings.address, '10 Elm Road, Portsmouth');
+    expect(settings.email, 'alex@example.com');
+    expect(settings.patronNumber, '001234');
+    expect(settings.receiveNewsletter, isTrue);
   });
 }
